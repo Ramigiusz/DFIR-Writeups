@@ -25,7 +25,7 @@ Dzięki korelacji logów i precyzyjnej budowie osi czasu (Timeline), udało się
 ## Pełny Raport
 Pełny raport techniczny (w formacie PDF) zawiera Podsumowanie Wykonawcze (Executive Summary), dogłębną Analizę Techniczną (IoC, TTP), kryminalistyczną Oś Czasu (Timeline) oraz Rekomendacje Poincydentalne.
 
-🔗 **[Przeczytaj pełny raport DFIR tutaj (PDF)](Tutaj_wklej_link_do_pliku_PDF_w_repozytorium)**
+🔗 **[Przeczytaj pełny raport DFIR tutaj (PDF)](https://github.com/Ramigiusz/DFIR-Writeups/blob/main/BOTSv1-Cerber-Ransomware/Raport%20z%20Incydentu%20Bezpiecze%C5%84stwa%20-%20Infekcja%20Ransomware%20Cerber.pdf)**
 
 ---
 *Uwaga: Ten projekt został stworzony w celach edukacyjnych oraz jako element praktycznych przygotowań do certyfikacji CDSA (Certified Digital Forensics & Incident Response Analyst) od HackTheBox.*
