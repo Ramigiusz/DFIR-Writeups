@@ -1,29 +1,31 @@
-# 🕵️‍♂️ Cerber Ransomware Incident Response & DFIR Report
+# Raport DFIR i Incident Response - Cerber Ransomware
 
-## 📌 Project Overview
-This repository contains a comprehensive Digital Forensics and Incident Response (DFIR) report based on the **Splunk Boss of the SOC (BOTS) v1** dataset. The objective of this project was to hunt, analyze, and document a full ransomware infection lifecycle (Cerber Ransomware) using SIEM telemetry.
+## O projekcie
+Niniejsze repozytorium zawiera kompleksowy raport z analizy śledczej (Digital Forensics and Incident Response) oparty na zestawie danych **Splunk Boss of the SOC (BOTS) v1**. Głównym celem projektu było prześledzenie, zbadanie i udokumentowanie pełnego cyklu życia infekcji ransomware (Cerber) z wykorzystaniem telemetrii z systemu SIEM.
 
-The report is written in Polish and structured to simulate a real-world enterprise incident report, adhering to industry standards and the **MITRE ATT&CK** framework.
+Raport został napisany w języku polskim i ustrukturyzowany tak, aby w pełni symulować rzeczywisty dokument z incydentu bezpieczeństwa (Enterprise Incident Report). Zachowano w nim standardy branżowe oraz precyzyjne mapowanie do matrycy **MITRE ATT&CK**.
 
-## 🛠️ Tools & Technologies Used
+## Wykorzystane narzędzia i technologie
 * **SIEM:** Splunk Enterprise
-* **Telemetry:** Windows Sysmon (Event IDs 1, 2, 3, 5, 7), Windows Registry Logs
+* **Telemetria:** Windows Sysmon (Event ID 1, 2, 3, 5, 7), Logi Rejestru Windows
 * **Framework:** MITRE ATT&CK
-* **Concepts:** Threat Hunting, Malware Behavior Analysis, Process Hollowing, C2 Traffic Analysis, Privilege Escalation.
+* **Kluczowe zagadnienia:** Threat Hunting, Analiza Behawioralna Malware, Process Hollowing, Analiza ruchu C2, Eskalacja uprawnień (Privilege Escalation).
 
-## 🔍 Attack Kill Chain Highlights
-Through log correlation and timeline analysis, the following attack path was reverse-engineered:
-1. **Initial Access:** Social Engineering / USB Baiting (`T1091`) leading to malicious Word macro execution (`T1204.002`).
-2. **Execution:** LOLBins usage (`cmd.exe`, `wscript.exe`) to drop and execute obfuscated VBS scripts (`T1059`).
-3. **Defense Evasion:** * Advanced **Process Hollowing / Injection** (`T1055.012`) hiding the malicious payload inside `osk.exe`.
-   * **Timestomping** (`T1070.006`) and **Self-Deletion** (`T1070.004`) to destroy forensic evidence.
-4. **Impact:** * Disabling Windows Recovery features via `vssadmin` & `bcdedit` (`T1490`).
-   * Mass file encryption (`T1486`) and UDP Subnet Sweeping (`T1568.002`) over port `6892` for C2 communication.
+## Główne punkty łańcucha ataku (Kill Chain)
+Dzięki korelacji logów i precyzyjnej budowie osi czasu (Timeline), udało się zrekonstruować pełną ścieżkę ataku:
+1. **Początkowy dostęp (Initial Access):** Inżynieria społeczna / USB Baiting (`T1091`) prowadzące do wykonania złośliwego makra w pliku Word (`T1204.002`).
+2. **Wykonanie (Execution):** Wykorzystanie natywnych narzędzi systemowych (LOLBins: `cmd.exe`, `wscript.exe`) do zrzucenia i uruchomienia zaciemnionego skryptu VBS (`T1059`).
+3. **Unikanie obrony (Defense Evasion):**
+   * Zaawansowane wstrzykiwanie kodu w pamięci **Process Hollowing / Injection** (`T1055.012`) w celu ukrycia złośliwego ładunku pod maską systemowego procesu `osk.exe`.
+   * **Timestomping** (`T1070.006`) oraz **Self-Deletion** (`T1070.004`) w celu zatarcia śladów kryminalistycznych na dysku zaraz po ataku.
+4. **Wpływ (Impact):**
+   * Zablokowanie mechanizmów odzyskiwania systemu Windows za pomocą narzędzi `vssadmin` oraz `bcdedit` (`T1490`).
+   * Masowe szyfrowanie plików (`T1486`) połączone z agresywnym omiataniem podsieci (UDP Subnet Sweeping - `T1568.002`) na porcie `6892` w celu komunikacji z infrastrukturą C2.
 
-## 📄 The Report
-The full technical report includes an Executive Summary, detailed Technical Analysis (IoCs, TTPs), a forensic Timeline, and Post-Incident Recommendations.
+## Pełny Raport
+Pełny raport techniczny (w formacie PDF) zawiera Podsumowanie Wykonawcze (Executive Summary), dogłębną Analizę Techniczną (IoC, TTP), kryminalistyczną Oś Czasu (Timeline) oraz Rekomendacje Poincydentalne.
 
-🔗 **[Read the full DFIR Report here (PDF)](Link_do_twojego_PDFa_w_repo)**
+🔗 **[Przeczytaj pełny raport DFIR tutaj (PDF)](Tutaj_wklej_link_do_pliku_PDF_w_repozytorium)**
 
 ---
-*Note: This project was created for educational purposes and as preparation for the CDSA (Certified Digital Forensics & Incident Response Analyst) certification.*
+*Uwaga: Ten projekt został stworzony w celach edukacyjnych oraz jako element praktycznych przygotowań do certyfikacji CDSA (Certified Digital Forensics & Incident Response Analyst) od HackTheBox.*
